@@ -251,6 +251,10 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<int>("ProductQuantityInStock")
                         .HasColumnType("int");
 
+                    b.Property<string>("ProductShortDescription")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
                     b.HasKey("ProductId");
 
                     b.ToTable("Products");
