@@ -140,6 +140,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<DateTime>("SubmitTime")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("MessageId");
 
                     b.ToTable("Messages");
