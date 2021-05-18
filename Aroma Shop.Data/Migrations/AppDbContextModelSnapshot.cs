@@ -98,6 +98,9 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("UserDetailId")
+                        .HasColumnType("int");
+
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -111,6 +114,8 @@ namespace Aroma_Shop.Data.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("UserDetailId");
 
                     b.ToTable("AspNetUsers");
                 });
@@ -291,6 +296,41 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("ProductsInformations");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.UserModels.UserDetail", b =>
+                {
+                    b.Property<int>("UserDetailId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("FirstName")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("LastName")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("UserAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserCity")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("UserProvince")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("UserZipCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("UserDetailId");
+
+                    b.ToTable("UsersDetails");
+                });
+
             modelBuilder.Entity("CategoryProduct", b =>
                 {
                     b.Property<int>("CategoriesCategoryId")
@@ -408,6 +448,15 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.UserModels.UserDetail", "UserDetail")
+                        .WithMany()
+                        .HasForeignKey("UserDetailId");
+
+                    b.Navigation("UserDetail");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
