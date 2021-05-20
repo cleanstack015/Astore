@@ -127,6 +127,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<bool>("IsUnread")
+                        .HasColumnType("bit");
+
                     b.Property<string>("MessageDescription")
                         .IsRequired()
                         .HasMaxLength(2000)
@@ -134,7 +137,8 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.Property<string>("MessageSenderEmail")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("MessageSenderName")
                         .IsRequired()
@@ -312,7 +316,8 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("UserAddress")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
 
                     b.Property<string>("UserCity")
                         .HasMaxLength(150)
