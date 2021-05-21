@@ -135,6 +135,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<int?>("MessageReplyMessageId")
+                        .HasColumnType("int");
+
                     b.Property<string>("MessageSenderEmail")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -154,6 +157,8 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("MessageId");
+
+                    b.HasIndex("MessageReplyMessageId");
 
                     b.ToTable("Messages");
                 });
@@ -462,6 +467,15 @@ namespace Aroma_Shop.Data.Migrations
                         .HasForeignKey("UserDetailId");
 
                     b.Navigation("UserDetail");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.Message", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.Message", "MessageReply")
+                        .WithMany()
+                        .HasForeignKey("MessageReplyMessageId");
+
+                    b.Navigation("MessageReply");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
