@@ -218,10 +218,6 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("CommentEmail")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int?>("CommentId1")
                         .HasColumnType("int");
 
@@ -230,19 +226,19 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(10000)
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("CommentName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<int?>("ProductId")
                         .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("CommentId");
 
                     b.HasIndex("CommentId1");
 
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Comments");
                 });
@@ -519,7 +515,13 @@ namespace Aroma_Shop.Data.Migrations
                         .WithMany("Comments")
                         .HasForeignKey("ProductId");
 
+                    b.HasOne("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", "User")
+                        .WithMany("UserComments")
+                        .HasForeignKey("UserId");
+
                     b.Navigation("Product");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Image", b =>
@@ -604,6 +606,11 @@ namespace Aroma_Shop.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", b =>
+                {
+                    b.Navigation("UserComments");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
