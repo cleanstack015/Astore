@@ -120,7 +120,7 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("AspNetUsers");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.Message", b =>
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MessageModels.Message", b =>
                 {
                     b.Property<int>("MessageId")
                         .ValueGeneratedOnAdd()
@@ -130,12 +130,15 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<bool>("IsRead")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsReplied")
+                        .HasColumnType("bit");
+
                     b.Property<string>("MessageDescription")
                         .IsRequired()
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
-                    b.Property<int?>("MessageReplyMessageId")
+                    b.Property<int?>("MessageReplyId")
                         .HasColumnType("int");
 
                     b.Property<string>("MessageSenderEmail")
@@ -158,9 +161,28 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.HasKey("MessageId");
 
-                    b.HasIndex("MessageReplyMessageId");
+                    b.HasIndex("MessageReplyId");
 
                     b.ToTable("Messages");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MessageModels.MessageReply", b =>
+                {
+                    b.Property<int>("MessageReplyId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("MessageReplyDescription")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("MessageReplySubmitTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("MessageReplyId");
+
+                    b.ToTable("MessagesReplies");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
@@ -469,11 +491,11 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("UserDetail");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.Message", b =>
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MessageModels.Message", b =>
                 {
-                    b.HasOne("Aroma_Shop.Domain.Models.Message", "MessageReply")
+                    b.HasOne("Aroma_Shop.Domain.Models.MessageModels.MessageReply", "MessageReply")
                         .WithMany()
-                        .HasForeignKey("MessageReplyMessageId");
+                        .HasForeignKey("MessageReplyId");
 
                     b.Navigation("MessageReply");
                 });
