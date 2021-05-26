@@ -101,7 +101,7 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("UserDetailId")
+                    b.Property<int?>("UserDetailsUserDetailId")
                         .HasColumnType("int");
 
                     b.Property<string>("UserName")
@@ -118,7 +118,7 @@ namespace Aroma_Shop.Data.Migrations
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.HasIndex("UserDetailId");
+                    b.HasIndex("UserDetailsUserDetailId");
 
                     b.ToTable("AspNetUsers");
                 });
@@ -226,14 +226,14 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(10000)
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("CommentId1")
-                        .HasColumnType("int");
-
                     b.Property<bool>("IsConfirmed")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsRead")
                         .HasColumnType("bit");
+
+                    b.Property<int?>("ParentCommentCommentId")
+                        .HasColumnType("int");
 
                     b.Property<int?>("ProductId")
                         .HasColumnType("int");
@@ -246,7 +246,7 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.HasKey("CommentId");
 
-                    b.HasIndex("CommentId1");
+                    b.HasIndex("ParentCommentCommentId");
 
                     b.HasIndex("ProductId");
 
@@ -303,6 +303,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
+                    b.Property<DateTime>("RegistrationTime")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("ProductId");
 
                     b.ToTable("Products");
@@ -335,7 +338,7 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("ProductsInformations");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.UserModels.UserDetail", b =>
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.UserModels.UserDetails", b =>
                 {
                     b.Property<int>("UserDetailId")
                         .ValueGeneratedOnAdd()
@@ -492,11 +495,11 @@ namespace Aroma_Shop.Data.Migrations
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", b =>
                 {
-                    b.HasOne("Aroma_Shop.Domain.Models.UserModels.UserDetail", "UserDetail")
+                    b.HasOne("Aroma_Shop.Domain.Models.UserModels.UserDetails", "UserDetails")
                         .WithMany()
-                        .HasForeignKey("UserDetailId");
+                        .HasForeignKey("UserDetailsUserDetailId");
 
-                    b.Navigation("UserDetail");
+                    b.Navigation("UserDetails");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.MessageModels.Message", b =>
@@ -519,9 +522,9 @@ namespace Aroma_Shop.Data.Migrations
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Comment", b =>
                 {
-                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Comment", null)
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Comment", "ParentComment")
                         .WithMany("Replies")
-                        .HasForeignKey("CommentId1");
+                        .HasForeignKey("ParentCommentCommentId");
 
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
                         .WithMany("Comments")
@@ -530,6 +533,8 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasOne("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", "User")
                         .WithMany("UserComments")
                         .HasForeignKey("UserId");
+
+                    b.Navigation("ParentComment");
 
                     b.Navigation("Product");
 
