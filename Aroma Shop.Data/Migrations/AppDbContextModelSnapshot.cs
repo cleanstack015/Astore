@@ -226,6 +226,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(10000)
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsAdminReplied")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsConfirmed")
                         .HasColumnType("bit");
 
