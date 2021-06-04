@@ -101,7 +101,7 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("UserDetailsUserDetailId")
+                    b.Property<int?>("UserDetailsId")
                         .HasColumnType("int");
 
                     b.Property<string>("UserName")
@@ -118,12 +118,56 @@ namespace Aroma_Shop.Data.Migrations
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.HasIndex("UserDetailsUserDetailId");
+                    b.HasIndex("UserDetailsId");
 
                     b.ToTable("AspNetUsers");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.MessageModels.Message", b =>
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
+                {
+                    b.Property<int>("CommentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("CommentDescription")
+                        .IsRequired()
+                        .HasMaxLength(10000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsAdminReplied")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("ParentCommentCommentId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("SubmitTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("CommentId");
+
+                    b.HasIndex("ParentCommentCommentId");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Comments");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Message", b =>
                 {
                     b.Property<int>("MessageId")
                         .ValueGeneratedOnAdd()
@@ -169,7 +213,7 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("Messages");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.MessageModels.MessageReply", b =>
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.MessageReply", b =>
                 {
                     b.Property<int>("MessageReplyId")
                         .ValueGeneratedOnAdd()
@@ -212,50 +256,6 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasIndex("ParentCategoryCategoryId");
 
                     b.ToTable("Categories");
-                });
-
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Comment", b =>
-                {
-                    b.Property<int>("CommentId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("CommentDescription")
-                        .IsRequired()
-                        .HasMaxLength(10000)
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsAdminReplied")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsRead")
-                        .HasColumnType("bit");
-
-                    b.Property<int?>("ParentCommentCommentId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("SubmitTime")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.HasKey("CommentId");
-
-                    b.HasIndex("ParentCommentCommentId");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Image", b =>
@@ -343,7 +343,7 @@ namespace Aroma_Shop.Data.Migrations
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.UserModels.UserDetails", b =>
                 {
-                    b.Property<int>("UserDetailId")
+                    b.Property<int>("UserDetailsId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
@@ -372,7 +372,7 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.HasKey("UserDetailId");
+                    b.HasKey("UserDetailsId");
 
                     b.ToTable("UsersDetails");
                 });
@@ -500,32 +500,14 @@ namespace Aroma_Shop.Data.Migrations
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.UserModels.UserDetails", "UserDetails")
                         .WithMany()
-                        .HasForeignKey("UserDetailsUserDetailId");
+                        .HasForeignKey("UserDetailsId");
 
                     b.Navigation("UserDetails");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.MessageModels.Message", b =>
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
                 {
-                    b.HasOne("Aroma_Shop.Domain.Models.MessageModels.MessageReply", "MessageReply")
-                        .WithMany()
-                        .HasForeignKey("MessageReplyId");
-
-                    b.Navigation("MessageReply");
-                });
-
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
-                {
-                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Category", "ParentCategory")
-                        .WithMany("ChildrenCategories")
-                        .HasForeignKey("ParentCategoryCategoryId");
-
-                    b.Navigation("ParentCategory");
-                });
-
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Comment", b =>
-                {
-                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Comment", "ParentComment")
+                    b.HasOne("Aroma_Shop.Domain.Models.MediaModels.Comment", "ParentComment")
                         .WithMany("Replies")
                         .HasForeignKey("ParentCommentCommentId");
 
@@ -542,6 +524,24 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Message", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.MediaModels.MessageReply", "MessageReply")
+                        .WithMany()
+                        .HasForeignKey("MessageReplyId");
+
+                    b.Navigation("MessageReply");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Category", "ParentCategory")
+                        .WithMany("ChildrenCategories")
+                        .HasForeignKey("ParentCategoryCategoryId");
+
+                    b.Navigation("ParentCategory");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Image", b =>
@@ -633,14 +633,14 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("UserComments");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
+                {
+                    b.Navigation("Replies");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
                 {
                     b.Navigation("ChildrenCategories");
-                });
-
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Comment", b =>
-                {
-                    b.Navigation("Replies");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Product", b =>
