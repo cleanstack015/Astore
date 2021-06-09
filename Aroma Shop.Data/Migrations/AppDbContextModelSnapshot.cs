@@ -232,6 +232,31 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("MessagesReplies");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.PageModels.Page", b =>
+                {
+                    b.Property<int>("PageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("PageDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PageLink")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("PageTitle")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("PageId");
+
+                    b.ToTable("Pages");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
                 {
                     b.Property<int>("CategoryId")
