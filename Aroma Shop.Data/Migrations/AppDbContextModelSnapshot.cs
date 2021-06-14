@@ -123,6 +123,28 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("AspNetUsers");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.FileModels.Image", b =>
+                {
+                    b.Property<int>("ImageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int?>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ImageId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Images");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
                 {
                     b.Property<int>("CommentId")
@@ -242,7 +264,7 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<string>("PageDescription")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("PageLink")
+                    b.Property<string>("PagePathAddress")
                         .IsRequired()
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
@@ -281,28 +303,6 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasIndex("ParentCategoryCategoryId");
 
                     b.ToTable("Categories");
-                });
-
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Image", b =>
-                {
-                    b.Property<int>("ImageId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("ImagePath")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
-
-                    b.Property<int?>("ProductId")
-                        .HasColumnType("int");
-
-                    b.HasKey("ImageId");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("Images");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Product", b =>
@@ -530,6 +530,15 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("UserDetails");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.FileModels.Image", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
+                        .WithMany("Images")
+                        .HasForeignKey("ProductId");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.MediaModels.Comment", "ParentComment")
@@ -567,15 +576,6 @@ namespace Aroma_Shop.Data.Migrations
                         .HasForeignKey("ParentCategoryCategoryId");
 
                     b.Navigation("ParentCategory");
-                });
-
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Image", b =>
-                {
-                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
-                        .WithMany("Images")
-                        .HasForeignKey("ProductId");
-
-                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductInformation", b =>
