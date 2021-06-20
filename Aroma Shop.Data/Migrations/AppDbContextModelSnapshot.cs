@@ -417,6 +417,21 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("CategoryProduct");
                 });
 
+            modelBuilder.Entity("CustomIdentityUserProduct", b =>
+                {
+                    b.Property<int>("FavoriteProductsProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("InterestedUsersId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("FavoriteProductsProductId", "InterestedUsersId");
+
+                    b.HasIndex("InterestedUsersId");
+
+                    b.ToTable("CustomIdentityUserProduct");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.Property<int>("Id")
@@ -598,6 +613,21 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", null)
                         .WithMany()
                         .HasForeignKey("ProductsProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CustomIdentityUserProduct", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", null)
+                        .WithMany()
+                        .HasForeignKey("FavoriteProductsProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("InterestedUsersId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
