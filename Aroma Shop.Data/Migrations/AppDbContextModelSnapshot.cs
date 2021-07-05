@@ -330,6 +330,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<bool>("IsSimpleProduct")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ProductDescription")
                         .HasMaxLength(10000)
                         .HasColumnType("nvarchar(max)");
