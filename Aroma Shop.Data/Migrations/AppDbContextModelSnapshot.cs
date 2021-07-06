@@ -318,7 +318,12 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<int>("MixedProductAttributeQuantityInStock")
                         .HasColumnType("int");
 
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
                     b.HasKey("MixedProductAttributeId");
+
+                    b.HasIndex("ProductId");
 
                     b.ToTable("MixedProductAttributes");
                 });
@@ -663,6 +668,17 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("ParentCategory");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.MixedProductAttribute", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
+                        .WithMany("MixedProductAttributes")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductAttribute", b =>
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
@@ -806,6 +822,8 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("Images");
 
                     b.Navigation("Informations");
+
+                    b.Navigation("MixedProductAttributes");
 
                     b.Navigation("ProductAttributes");
                 });
