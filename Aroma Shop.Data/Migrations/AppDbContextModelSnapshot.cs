@@ -37,8 +37,8 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("PersianName")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.HasKey("Id");
 
@@ -154,7 +154,6 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.Property<string>("CommentDescription")
                         .IsRequired()
-                        .HasMaxLength(10000)
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsAdminReplied")
@@ -212,18 +211,18 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.Property<string>("MessageSenderEmail")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("MessageSenderName")
                         .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("MessageSubject")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<DateTime>("SubmitTime")
                         .HasColumnType("datetime2");
@@ -287,13 +286,12 @@ namespace Aroma_Shop.Data.Migrations
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<string>("CategoryDescription")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CategoryName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<int?>("ParentCategoryCategoryId")
                         .HasColumnType("int");
@@ -318,6 +316,10 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<int>("MixedProductAttributeQuantityInStock")
                         .HasColumnType("int");
 
+                    b.Property<string>("MixedProductAttributeValue")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
@@ -339,7 +341,6 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("ProductDescription")
-                        .HasMaxLength(10000)
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ProductName")
@@ -354,8 +355,8 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("ProductShortDescription")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<DateTime>("RegistrationTime")
                         .HasColumnType("datetime2");
@@ -396,18 +397,12 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.Property<string>("AttributeValue")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("MixedProductAttributeId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("ProductAttributeId")
+                    b.Property<int>("ProductAttributeId")
                         .HasColumnType("int");
 
                     b.HasKey("AttributeValueId");
-
-                    b.HasIndex("MixedProductAttributeId");
 
                     b.HasIndex("ProductAttributeId");
 
@@ -423,16 +418,16 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<int?>("ProductId")
                         .HasColumnType("int");
 
                     b.Property<string>("Value")
                         .IsRequired()
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.HasKey("ProductInformationId");
 
@@ -449,24 +444,23 @@ namespace Aroma_Shop.Data.Migrations
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<string>("FirstName")
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("LastName")
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("UserAddress")
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UserCity")
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("UserProvince")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("UserZipCode")
                         .HasMaxLength(10)
@@ -692,15 +686,11 @@ namespace Aroma_Shop.Data.Migrations
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductAttributeValue", b =>
                 {
-                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.MixedProductAttribute", "MixedProductAttribute")
-                        .WithMany("MixedProductAttributeValues")
-                        .HasForeignKey("MixedProductAttributeId");
-
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.ProductAttribute", "ProductAttribute")
                         .WithMany("ProductAttributeValues")
-                        .HasForeignKey("ProductAttributeId");
-
-                    b.Navigation("MixedProductAttribute");
+                        .HasForeignKey("ProductAttributeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("ProductAttribute");
                 });
@@ -808,11 +798,6 @@ namespace Aroma_Shop.Data.Migrations
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Category", b =>
                 {
                     b.Navigation("ChildrenCategories");
-                });
-
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.MixedProductAttribute", b =>
-                {
-                    b.Navigation("MixedProductAttributeValues");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Product", b =>
