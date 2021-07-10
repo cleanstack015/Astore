@@ -399,7 +399,7 @@ namespace Aroma_Shop.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("ProductAttributeId")
+                    b.Property<int?>("ProductAttributeId")
                         .HasColumnType("int");
 
                     b.HasKey("AttributeValueId");
@@ -688,9 +688,7 @@ namespace Aroma_Shop.Data.Migrations
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.ProductAttribute", "ProductAttribute")
                         .WithMany("ProductAttributeValues")
-                        .HasForeignKey("ProductAttributeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ProductAttributeId");
 
                     b.Navigation("ProductAttribute");
                 });
