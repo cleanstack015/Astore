@@ -303,33 +303,6 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.MixedProductAttribute", b =>
-                {
-                    b.Property<int>("MixedProductAttributeId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("MixedProductAttributePrice")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MixedProductAttributeQuantityInStock")
-                        .HasColumnType("int");
-
-                    b.Property<string>("MixedProductAttributeValue")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
-
-                    b.HasKey("MixedProductAttributeId");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("MixedProductAttributes");
-                });
-
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Product", b =>
                 {
                     b.Property<int>("ProductId")
@@ -437,6 +410,33 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductsInformations");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductVariation", b =>
+                {
+                    b.Property<int>("ProductVariationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductVariationPrice")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductVariationQuantityInStock")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProductVariationValue")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ProductVariationId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductVariations");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.UserModels.UserDetails", b =>
@@ -665,17 +665,6 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("ParentCategory");
                 });
 
-            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.MixedProductAttribute", b =>
-                {
-                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
-                        .WithMany("MixedProductAttributes")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Product");
-                });
-
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductAttribute", b =>
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
@@ -701,6 +690,17 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
                         .WithMany("Informations")
                         .HasForeignKey("ProductId");
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductVariation", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
+                        .WithMany("ProductVariations")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Product");
                 });
@@ -809,9 +809,9 @@ namespace Aroma_Shop.Data.Migrations
 
                     b.Navigation("Informations");
 
-                    b.Navigation("MixedProductAttributes");
-
                     b.Navigation("ProductAttributes");
+
+                    b.Navigation("ProductVariations");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductAttribute", b =>
