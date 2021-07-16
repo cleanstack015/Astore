@@ -303,6 +303,66 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Order", b =>
+                {
+                    b.Property<int>("OrderId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsFinally")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("OwnerUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("OrderId");
+
+                    b.HasIndex("OwnerUserId");
+
+                    b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.OrderDetails", b =>
+                {
+                    b.Property<int>("OrderDetailsId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<bool>("IsOrderDetailsProductSimple")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("OrderDetailsQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderDetailsTotalPrice")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ProductVariationId")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrderDetailsId");
+
+                    b.HasIndex("OrderId");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("ProductVariationId");
+
+                    b.ToTable("OrdersDetails");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Product", b =>
                 {
                     b.Property<int>("ProductId")
@@ -665,6 +725,42 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("ParentCategory");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Order", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", "OwnerUser")
+                        .WithMany("UserOrders")
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OwnerUser");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.OrderDetails", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Order", "Order")
+                        .WithMany("OrdersDetails")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
+                        .WithMany("OrdersDetails")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.ProductVariation", "ProductVariation")
+                        .WithMany()
+                        .HasForeignKey("ProductVariationId");
+
+                    b.Navigation("Order");
+
+                    b.Navigation("Product");
+
+                    b.Navigation("ProductVariation");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductAttribute", b =>
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
@@ -789,6 +885,8 @@ namespace Aroma_Shop.Data.Migrations
             modelBuilder.Entity("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", b =>
                 {
                     b.Navigation("UserComments");
+
+                    b.Navigation("UserOrders");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
@@ -801,6 +899,11 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("ChildrenCategories");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Order", b =>
+                {
+                    b.Navigation("OrdersDetails");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Product", b =>
                 {
                     b.Navigation("Comments");
@@ -808,6 +911,8 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("Images");
 
                     b.Navigation("Informations");
+
+                    b.Navigation("OrdersDetails");
 
                     b.Navigation("ProductAttributes");
 
