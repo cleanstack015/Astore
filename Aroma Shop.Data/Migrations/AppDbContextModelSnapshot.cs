@@ -310,8 +310,8 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<double>("MixedProductAttributePrice")
-                        .HasColumnType("float");
+                    b.Property<int>("MixedProductAttributePrice")
+                        .HasColumnType("int");
 
                     b.Property<int>("MixedProductAttributeQuantityInStock")
                         .HasColumnType("int");
@@ -351,8 +351,8 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<double>("ProductPrice")
-                        .HasColumnType("float");
+                    b.Property<int>("ProductPrice")
+                        .HasColumnType("int");
 
                     b.Property<int>("ProductQuantityInStock")
                         .HasColumnType("int");
