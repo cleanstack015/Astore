@@ -318,6 +318,9 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<int>("DiscountPrice")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsTrash")
+                        .HasColumnType("bit");
+
                     b.HasKey("DiscountId");
 
                     b.ToTable("Discounts");
