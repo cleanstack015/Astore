@@ -303,6 +303,26 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Discount", b =>
+                {
+                    b.Property<int>("DiscountId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("DiscountCode")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<int>("DiscountPrice")
+                        .HasColumnType("int");
+
+                    b.HasKey("DiscountId");
+
+                    b.ToTable("Discounts");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Order", b =>
                 {
                     b.Property<int>("OrderId")
@@ -525,6 +545,21 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasIndex("InterestedUsersId");
 
                     b.ToTable("CustomIdentityUserProduct");
+                });
+
+            modelBuilder.Entity("DiscountOrder", b =>
+                {
+                    b.Property<int>("DiscountsDiscountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrdersOrderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("DiscountsDiscountId", "OrdersOrderId");
+
+                    b.HasIndex("OrdersOrderId");
+
+                    b.ToTable("DiscountOrder");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -770,6 +805,21 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasOne("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", null)
                         .WithMany()
                         .HasForeignKey("InterestedUsersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("DiscountOrder", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Discount", null)
+                        .WithMany()
+                        .HasForeignKey("DiscountsDiscountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Order", null)
+                        .WithMany()
+                        .HasForeignKey("OrdersOrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
