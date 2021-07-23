@@ -343,6 +343,9 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<bool>("IsFinally")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsSeen")
+                        .HasColumnType("bit");
+
                     b.Property<string>("OrderNote")
                         .HasColumnType("nvarchar(max)");
 
