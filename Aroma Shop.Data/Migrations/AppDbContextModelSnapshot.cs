@@ -346,7 +346,7 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<string>("OrderNote")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("OrderRegistrationDate")
+                    b.Property<DateTime>("OrderRegistrationDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("OrderStatus")
