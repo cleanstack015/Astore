@@ -337,19 +337,19 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<DateTime>("CreateTime")
+                    b.Property<bool>("IsOrderCompleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsOrderSeen")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("OrderCreateTime")
                         .HasColumnType("datetime2");
-
-                    b.Property<bool>("IsFinally")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsSeen")
-                        .HasColumnType("bit");
 
                     b.Property<string>("OrderNote")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("OrderRegistrationDate")
+                    b.Property<DateTime>("OrderPaymentTime")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("OrderStatus")
@@ -402,6 +402,42 @@ namespace Aroma_Shop.Data.Migrations
                     b.HasIndex("ProductVariationId");
 
                     b.ToTable("OrdersDetails");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.OrderInvoiceDetails", b =>
+                {
+                    b.Property<int>("OrderInvoiceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("InvoiceDetailsProductAttributesNames")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InvoiceDetailsProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InvoiceDetailsProductVariationValues")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("InvoiceDetailsQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InvoiceDetailsTotalPrice")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsInvoiceDetailsProductSimple")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrderInvoiceId");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("OrdersInvoicesDetails");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Product", b =>
@@ -780,6 +816,17 @@ namespace Aroma_Shop.Data.Migrations
                     b.Navigation("ProductVariation");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.OrderInvoiceDetails", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Order", "Order")
+                        .WithMany("InvoicesDetails")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.ProductInformation", b =>
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.ProductModels.Product", "Product")
@@ -915,6 +962,8 @@ namespace Aroma_Shop.Data.Migrations
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.ProductModels.Order", b =>
                 {
+                    b.Navigation("InvoicesDetails");
+
                     b.Navigation("OrdersDetails");
                 });
 
