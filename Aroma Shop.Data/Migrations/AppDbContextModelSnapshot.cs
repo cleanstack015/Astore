@@ -149,6 +149,26 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("Images");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Banner", b =>
+                {
+                    b.Property<int>("BannerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("BannerDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("BannerImageImageId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BannerId");
+
+                    b.HasIndex("BannerImageImageId");
+
+                    b.ToTable("Banners");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
                 {
                     b.Property<int>("CommentId")
@@ -739,6 +759,15 @@ namespace Aroma_Shop.Data.Migrations
                         .HasForeignKey("ProductId");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Banner", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.FileModels.Image", "BannerImage")
+                        .WithMany()
+                        .HasForeignKey("BannerImageImageId");
+
+                    b.Navigation("BannerImage");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
