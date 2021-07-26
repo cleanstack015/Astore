@@ -162,6 +162,9 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<int?>("BannerImageImageId")
                         .HasColumnType("int");
 
+                    b.Property<string>("BannerLink")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("BannerTitle")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
