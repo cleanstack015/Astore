@@ -500,6 +500,9 @@ namespace Aroma_Shop.Data.Migrations
                     b.Property<int>("ProductQuantityInStock")
                         .HasColumnType("int");
 
+                    b.Property<int>("ProductSalesCount")
+                        .HasColumnType("int");
+
                     b.Property<string>("ProductShortDescription")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
