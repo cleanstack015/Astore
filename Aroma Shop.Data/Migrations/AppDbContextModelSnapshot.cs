@@ -169,6 +169,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<bool>("IsPrimaryBanner")
+                        .HasColumnType("bit");
+
                     b.HasKey("BannerId");
 
                     b.HasIndex("BannerImageImageId");
