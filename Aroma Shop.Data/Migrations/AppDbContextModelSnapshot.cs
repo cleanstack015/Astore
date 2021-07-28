@@ -287,6 +287,23 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("MessagesReplies");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Newsletter", b =>
+                {
+                    b.Property<int>("NewsletterId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("CustomerEmail")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("NewsletterId");
+
+                    b.ToTable("Newsletters");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.PageModels.Page", b =>
                 {
                     b.Property<int>("PageId")
