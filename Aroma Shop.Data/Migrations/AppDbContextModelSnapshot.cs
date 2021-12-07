@@ -19,6 +19,73 @@ namespace Aroma_Shop.Data.Migrations
                 .HasAnnotation("ProductVersion", "5.0.3")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.BlogModels.Blog", b =>
+                {
+                    b.Property<int>("BlogId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("BlogDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("BlogImageImageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("BlogShortDescription")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("BlogTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("BuilderUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("BlogId");
+
+                    b.HasIndex("BlogImageImageId");
+
+                    b.HasIndex("BuilderUserId");
+
+                    b.ToTable("Blogs");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.BlogModels.BlogCategory", b =>
+                {
+                    b.Property<int>("BlogCategoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("BlogCategoryDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BlogCategoryName")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int?>("BlogsBlogId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ParentBlogCategoryBlogCategoryId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BlogCategoryId");
+
+                    b.HasIndex("BlogsBlogId");
+
+                    b.HasIndex("ParentBlogCategoryBlogCategoryId");
+
+                    b.ToTable("BlogsCategories");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -186,6 +253,9 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<int?>("BlogId")
+                        .HasColumnType("int");
+
                     b.Property<string>("CommentDescription")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -212,6 +282,8 @@ namespace Aroma_Shop.Data.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("CommentId");
+
+                    b.HasIndex("BlogId");
 
                     b.HasIndex("ParentCommentCommentId");
 
@@ -796,6 +868,36 @@ namespace Aroma_Shop.Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.BlogModels.Blog", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.FileModels.Image", "BlogImage")
+                        .WithMany()
+                        .HasForeignKey("BlogImageImageId");
+
+                    b.HasOne("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", "BuilderUser")
+                        .WithMany()
+                        .HasForeignKey("BuilderUserId");
+
+                    b.Navigation("BlogImage");
+
+                    b.Navigation("BuilderUser");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.BlogModels.BlogCategory", b =>
+                {
+                    b.HasOne("Aroma_Shop.Domain.Models.BlogModels.Blog", "Blogs")
+                        .WithMany("BlogCategories")
+                        .HasForeignKey("BlogsBlogId");
+
+                    b.HasOne("Aroma_Shop.Domain.Models.BlogModels.BlogCategory", "ParentBlogCategory")
+                        .WithMany("ChildrenBlogCategory")
+                        .HasForeignKey("ParentBlogCategoryBlogCategoryId");
+
+                    b.Navigation("Blogs");
+
+                    b.Navigation("ParentBlogCategory");
+                });
+
             modelBuilder.Entity("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", b =>
                 {
                     b.HasOne("Aroma_Shop.Domain.Models.UserModels.UserDetails", "UserDetails")
@@ -825,6 +927,10 @@ namespace Aroma_Shop.Data.Migrations
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.MediaModels.Comment", b =>
                 {
+                    b.HasOne("Aroma_Shop.Domain.Models.BlogModels.Blog", null)
+                        .WithMany("Comments")
+                        .HasForeignKey("BlogId");
+
                     b.HasOne("Aroma_Shop.Domain.Models.MediaModels.Comment", "ParentComment")
                         .WithMany("Replies")
                         .HasForeignKey("ParentCommentCommentId");
@@ -1023,6 +1129,18 @@ namespace Aroma_Shop.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.BlogModels.Blog", b =>
+                {
+                    b.Navigation("BlogCategories");
+
+                    b.Navigation("Comments");
+                });
+
+            modelBuilder.Entity("Aroma_Shop.Domain.Models.BlogModels.BlogCategory", b =>
+                {
+                    b.Navigation("ChildrenBlogCategory");
                 });
 
             modelBuilder.Entity("Aroma_Shop.Domain.Models.CustomIdentityModels.CustomIdentityUser", b =>
